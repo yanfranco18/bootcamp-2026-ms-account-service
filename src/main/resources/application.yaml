@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: account-service
+
+  data:
+    mongodb:
+      # Puerto 27018 según el comando docker anterior
+      uri: mongodb://admin:password123@localhost:27018/account_db?authSource=admin
+
+logging:
+  level:
+    root: INFO
+    bootcamp.micro.account_service: DEBUG # Logs de tu código
+    org.springframework.data.mongodb.core.ReactiveMongoTemplate: DEBUG
+
+server:
+  port: 8081 # Puerto diferente al Customer Service (8080)
+
+application:
+  services:
+    customer-url: http://localhost:8080/api/v1/customers # URL del Customer Service
+    credit-url: http://localhost:8082/api/v1/credits
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    operationsSorter: method # Ordena los endpoints por método (GET, POST, etc.)
+  api-docs:
+    path: /v3/api-docs
